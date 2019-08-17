@@ -13,5 +13,8 @@ You'd be doing
 @Inject private Logger logger;
 ```
 
+### User
+When sending a message using the User interface, when the Bukkit addon is shaded in, color codes will automatically be replaced, so go crazy!
+
 ### Configurations
-The addon provides an implementation for Spigot's FileConfiguration, however it's fairly lacklustre and doesn't provide editing capabilities. This may change in the future, but it's not necessarily planned.
+The addon provides an implementation for Bukkit's FileConfiguration, however it's fairly lacklustre and doesn't provide editing capabilities. This may change in the future, but it's not necessarily planned.
