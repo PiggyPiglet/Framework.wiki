@@ -1,4 +1,5 @@
-RPF is extremely easy to initialise, on any project. The first step is to get an instance of FrameworkBuilder, which can be done via
+RPF is extremely easy to initialise, on any project. The first step is to ensure RPF and any modules you're using are being shaded into your project. Follow one of the [build tool](https://github.com/PiggyPiglet/Framework/wiki/Build-Tool-Setup) guides if you're unaware on how to do this.<br/>
+Once your build tool is sorted out, the first step is to get an instance of FrameworkBuilder.
 ```java
 Framework.builder()
 ```
