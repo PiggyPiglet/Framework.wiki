@@ -4,7 +4,7 @@ Once your build tool is sorted out, the first step is to get an instance of Fram
 ```java
 Framework.builder()
 ```
-Do not create the builder via any other means, this is the only way you should create a FrameworkBuilder. Once you've got a builder instance, there's several fields you'll need to fill. The required ones are the main class, the package, and the command prefix. Optional ones currently include startup registerables, shutdown registerables, and files. Once the configuration is done, you can build and begin the bootstrap process by chaining build() and init().
+Do not create the builder via any other means, this is the only way you should create a FrameworkBuilder. Once you've got a builder instance, there's several fields you'll need to fill. The required ones are the main class, the package, and the command prefix. Optional ones currently include startup registerables, shutdown registerables, and files. Once the configuration is done, you can build and begin the bootstrap process by chaining build() and init().<br/>
 Here's an example:
 ```java
 public final class Example {
