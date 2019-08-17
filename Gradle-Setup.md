@@ -7,9 +7,9 @@ plugins {
     id 'com.github.johnrengelman.shadow' version '5.1.0'
 }
 
-group '<group id>'
-version '<version>'
-mainClassName = '<main class>'
+group '%group id%'
+version '%version%'
+mainClassName = '%main class%'
 sourceCompatibility = 1.8
 
 repositories {
@@ -27,6 +27,6 @@ shadowJar {
     exclude 'META-INF/*.SF'
     exclude 'META-INF/*.DSA'
     exclude 'META-INF/*.RSA'
-    relocate 'me.piggypiglet.framework', '<package>.framework'
+    relocate 'me.piggypiglet.framework', '%package%.framework'
 }
 ```
