@@ -18,3 +18,6 @@ When sending a message using the User interface, when the Bukkit addon is shaded
 
 ### Configurations
 The addon provides an implementation for Bukkit's FileConfiguration, however it's fairly lacklustre and doesn't provide editing capabilities. This may change in the future, but it's not necessarily planned.
+
+### Events
+The addon will scan for any classes that extend Listener at startup, and register them in the plugin manager.
