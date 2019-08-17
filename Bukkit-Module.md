@@ -1,4 +1,4 @@
-The RPF Bukkit addon adds implementations for all of the extendable core features, which currently includes, logging, commands, configuration, users, and task managing. When using this module, you won't need to also include the core, as this already includes it.
+The RPF Bukkit addon adds implementations for all of the extendable core features, which currently includes, logging, commands, configuration, users, and task managing. When using this module, make sure to include the spigot maven repository in your build tool config, also, you won't need to also include the core, as this already includes it.
 
 ### Commands
 When using the Bukkit addon, commands will be automatically registered into craftbukkit's commandmap. This means you don't need to register your commands in the plugin.yml. The command registered is what you set your commandPrefix to in the FrameworkBuilder.
