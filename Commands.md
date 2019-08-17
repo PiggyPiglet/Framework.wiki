@@ -65,3 +65,5 @@ Permissions:
 
 Def:
 - Should this command be ran when no other command is specified after the command prefix? This is useful if the command you're making is a help command.
+
+On startup, RPF will scan the package for all command classes, and add them to their respective handlers.
