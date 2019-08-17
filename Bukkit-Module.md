@@ -12,3 +12,6 @@ You'd be doing
 ```java
 @Inject private Logger logger;
 ```
+
+### Configurations
+The addon provides an implementation for Spigot's FileConfiguration, however it's fairly lacklustre and doesn't provide editing capabilities. This may change in the future, but it's not necessarily planned.
