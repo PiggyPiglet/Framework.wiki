@@ -11,5 +11,7 @@
   * [Logback](https://github.com/PiggyPiglet/Framework/wiki/Logback-Module)
   * [MySQL](https://github.com/PiggyPiglet/Framework/wiki/MySQL-Module)
 * [Registerables](https://github.com/PiggyPiglet/Framework/wiki/Registerables)
+  * [Startup Registerables](https://github.com/PiggyPiglet/Framework/wiki/Startup-Registerables)
+  * [Shutdown Registerables](https://github.com/PiggyPiglet/Framework/wiki/Shutdown-Registerables)
 * [Commands](https://github.com/PiggyPiglet/Framework/wiki/Commands)
 * [Utils](https://github.com/PiggyPiglet/Framework/wiki/Utils)
