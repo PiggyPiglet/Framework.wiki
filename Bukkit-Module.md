@@ -14,7 +14,7 @@ You'd be doing
 ```
 
 ### User
-When sending a message using the User interface, when the Bukkit addon is shaded in, color codes will automatically be replaced, so go crazy!
+When sending a message using the User interface, when the Bukkit addon is shaded in, colour codes will automatically be replaced, so go crazy!
 
 ### Configurations
 The addon provides an implementation for Bukkit's FileConfiguration, however it's fairly lacklustre and doesn't provide editing capabilities. This may change in the future, but it's not necessarily planned.
