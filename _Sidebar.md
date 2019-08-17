@@ -10,5 +10,6 @@
   * [JDA](https://github.com/PiggyPiglet/Framework/wiki/JDA-Module)
   * [Logback](https://github.com/PiggyPiglet/Framework/wiki/Logback-Module)
   * [MySQL](https://github.com/PiggyPiglet/Framework/wiki/MySQL-Module)
+* [Registerables](https://github.com/PiggyPiglet/Framework/wiki/Registerables)
 * [Commands](https://github.com/PiggyPiglet/Framework/wiki/Commands)
 * [Utils](https://github.com/PiggyPiglet/Framework/wiki/Utils)
