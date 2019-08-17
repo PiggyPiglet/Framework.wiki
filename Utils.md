@@ -1,2 +1,2 @@
 ## Disabled
-Add the @Disabled annotation to any class that would be automatically registered, that you don't want to be registered. For example, to a command class, or a logger implementation you don't want to be found.
+Add the @Disabled annotation to any class that would normally be automatically registered, that you don't want to be registered. For example, to a command class, or a logger implementation you don't want to be found.
