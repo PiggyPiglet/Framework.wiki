@@ -11,3 +11,4 @@
   * [Logback](https://github.com/PiggyPiglet/Framework/wiki/Logback-Module)
   * [MySQL](https://github.com/PiggyPiglet/Framework/wiki/MySQL-Module)
 * [Commands](https://github.com/PiggyPiglet/Framework/wiki/Commands)
+* [Utils](https://github.com/PiggyPiglet/Framework/wiki/Utils)
