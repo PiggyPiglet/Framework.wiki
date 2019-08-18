@@ -13,5 +13,7 @@
 * [Registerables](https://github.com/PiggyPiglet/Framework/wiki/Registerables)
   * [Startup Registerables](https://github.com/PiggyPiglet/Framework/wiki/Startup-Registerables)
   * [Shutdown Registerables](https://github.com/PiggyPiglet/Framework/wiki/Shutdown-Registerables)
+* [Managers](https://github.com/PiggyPiglet/Framework/wiki/Managers)
+  * [MySQL Managers](https://github.com/PiggyPiglet/Framework/wiki/MySQL-Managers)
 * [Commands](https://github.com/PiggyPiglet/Framework/wiki/Commands)
 * [Utils](https://github.com/PiggyPiglet/Framework/wiki/Utils)
