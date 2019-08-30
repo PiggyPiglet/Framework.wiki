@@ -17,6 +17,10 @@ dependencies {
     compile 'me.piggypiglet:framework-bukkit:+'
     compileOnly 'org.bukkit:bukkit:1.14.4-R0.1-SNAPSHOT'
 }
+
+shadowJar {
+    relocate 'me.piggypiglet.framework', '%package%'
+}
 ...
 ```
 
