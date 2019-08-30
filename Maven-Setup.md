@@ -54,12 +54,12 @@ Maven is a Java build tool which uses repositories for dependency management; do
                         <goal>shade</goal>
                     </goals>
                     <configuration>
-                    	<relocations>
-                    		<relocation>
-                    			<pattern>me.piggypiglet.framework</pattern>
-                    			<shadedPattern>%package%.framework</shadedPattern>
-                    		</relocation>
-                    	</relocations>
+                        <relocations>
+                            <relocation>
+                                <pattern>me.piggypiglet.framework</pattern>
+                                <shadedPattern>%package%.framework</shadedPattern>
+                            </relocation>
+                        </relocations>
                     </configuration>
                 </execution>
             </executions>
