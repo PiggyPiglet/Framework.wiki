@@ -1,5 +1,25 @@
 All bindings for RPF basically achieve the same thing. They ensure certain components of the API you're developing with are automatically registered, and it will provide implementations for things that need custom implementations.
 
+### Maven/Gradle
+When using a binding, set the scope to compile, and don't include the core. On top of that, you'll also need to provide your api's repo and dependency. For example, here's what a bukkit build.gradle would look like:
+```groovy
+...
+repositories {
+    maven {
+        url = 'https://repo.piggypiglet.me/repository/maven-releases/'
+    }
+    maven {
+        url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/'
+    }
+}
+
+dependencies {
+    compile 'me.piggypiglet:framework-bukkit:+'
+    compileOnly 'org.bukkit:bukkit:1.14.4-R0.1-SNAPSHOT'
+}
+...
+```
+
 ### Users
 User implementations have a sendMessage, and sometimes the specific implementation will provide a method to get the original user object, however, this isn't guaranteed, as there may be no original. You can expect the sendMessage to do things for you that'd normally have to be done manually, for example, in minecraft implementations, legacy colour codes will automatically be converted.
 
