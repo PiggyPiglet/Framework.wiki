@@ -19,7 +19,7 @@ dependencies {
 }
 
 shadowJar {
-    relocate 'me.piggypiglet.framework', '%package%'
+    relocate 'me.piggypiglet.framework', '%package%.framework'
 }
 ...
 ```
