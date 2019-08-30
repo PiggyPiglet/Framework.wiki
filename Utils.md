@@ -11,3 +11,6 @@ public final class GenericTest extends GenericableExtension<Test> {
 }
 ```
 Running ReflectionUtils#getClassGeneric on this class, would return Test.class.
+
+## Annotations
+RPF provides an @Config annotation your can bind to your config if you want to.
