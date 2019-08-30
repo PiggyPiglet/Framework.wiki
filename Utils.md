@@ -15,4 +15,4 @@ Running ReflectionUtils#getClassGeneric on this class, would return Test.class.
 ## Annotations
 RPF provides an @Config annotation your can bind to your config if you want to.
 
-*an is correct grammer assuming you say the @, as `/at,ət/`*
+*an is correct grammer assuming you say the @ as `/at,ət/` (at)*
