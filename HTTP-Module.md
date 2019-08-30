@@ -13,7 +13,7 @@ public final class TestRoute extends Route {
         return "{\"test\":\"test\"}";
     }
 }```
-Keep in mind, your route will also provide you an instance of GSON with pretty printing set to true, access it via the protected `gson` field. Do not include a slash in the beginning of your route, this will be automatically appended elsewhere. In production, your route will look like this, `url:port/your route`.
+Keep in mind, your route will also provide you an instance of GSON with pretty printing set to true, access it via the protected `gson` field. Do not include a slash in the beginning of your route, this will be automatically appended elsewhere. In production, your route will look like this, `http://ip:port/your route`.
 
 Alone, this sort of setup isn't especially useful, but in conjunction with the manager API, it's incredibly useful. For example, you'd have a searchable person manager, then you could simply inject the person manager into the route, and provide a way of searching a person by their name via web. 
 
