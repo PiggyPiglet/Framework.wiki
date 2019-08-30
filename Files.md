@@ -20,3 +20,8 @@ public void send(User user) {
     }
 }
 ```
+
+### Config information
+The config implementation your config is binded to will be determined by the file's extension. If no matching config implementation can be found, BlankFileConfiguration will be used, where "null" values are provided for every method.
+
+*"null" values aren't actually null, they're just null safe values.*
