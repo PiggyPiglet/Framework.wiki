@@ -11,7 +11,7 @@
     * [MySQL](https://github.com/PiggyPiglet/Framework/wiki/MySQL-Module)
     * [HTTP](https://github.com/PiggyPiglet/Framework/wiki/HTTP-Module)
     * [Jars](https://github.com/PiggyPiglet/Framework/wiki/Jars-Module)
-  * Bindings
+  * [Bindings](https://github.com/PiggyPiglet/Framework/wiki/Bindings)
     * [Bukkit](https://github.com/PiggyPiglet/Framework/wiki/Bukkit-Module)
     * [Sponge](https://github.com/PiggyPiglet/Framework/wiki/Sponge-Module)
     * [BungeeCord](https://github.com/PiggyPiglet/Framework/wiki/BungeeCord-Module)
