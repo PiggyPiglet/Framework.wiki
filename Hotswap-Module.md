@@ -1,1 +1,0 @@
-The HotswapAgent module handles the process of updating command instances throughout the command handlers, with the new versions. However, this is currently a WIP, and probably shouldn't be used at all.
