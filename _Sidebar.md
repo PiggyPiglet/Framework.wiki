@@ -6,7 +6,6 @@
 * [Modules](https://github.com/PiggyPiglet/Framework/wiki/Modules)
   * Addons
     * [Console](https://github.com/PiggyPiglet/Framework/wiki/Console-Module)
-    * [Hotswap](https://github.com/PiggyPiglet/Framework/wiki/Hotswap-Module)
     * [Logback](https://github.com/PiggyPiglet/Framework/wiki/Logback-Module)
     * [MySQL](https://github.com/PiggyPiglet/Framework/wiki/MySQL-Module)
     * [HTTP](https://github.com/PiggyPiglet/Framework/wiki/HTTP-Module)
