@@ -1,4 +1,4 @@
-The HTTP addon isn't your typical HTTP server, it's currently only meant for creating ratelimitless JSON based web APIs. It does this rather simply, a normal HTTP server is created using the NanoHTTP library, and then it simply loops through all the available routes and executes any matches with the inputted parameters (url based). A JSON header is automatically added if a route is found, if not, a default configurable html page will be shown.
+The HTTP addon can be used as a fully fledged website, though I wouldn't recommend it. It's more catered towards supplying api's over HTTP. You can either return your own objects (which will be converted via .toString()), or use JsonRoute which uses gson to automatically convert your objects to a json string.
 
 ### Routes
 Like commands, and most other components in RPF, Routes are simple to make an require no manual registration. When creating a route, there's two things you need to set, first the route itself, then the provide method.
@@ -9,14 +9,15 @@ public final class TestRoute extends Route {
     }
 
     @Override
-    protected String provide(Map<String, List<String>> params) {
-        return "{\"test\":\"test\"}";
+    protected Object provide(Map<String, List<String>> params) {
+        return "<!DOCTYPE html><html><head><title>Test</title></head><body><h1>Test</h1></body></html>";
     }
 }
 ```
-Keep in mind, your route will also provide you an instance of GSON with pretty printing set to true, access it via the protected `gson` field. Do not include a slash in the beginning of your route, this will be automatically appended elsewhere. In production, your route will look like this, `http://ip:port/your route`.
+This route could then be accessed via `http(s)://ip:port/test`
 
-Alone, this sort of setup isn't especially useful, but in conjunction with the manager API, it's incredibly useful. For example, you'd have a searchable person manager, then you could simply inject the person manager into the route, and provide a way of searching a person by their name via web. 
+### JSON Routes
+The format for a json route is the exact same as a Route, but instead of simply converting the object to a string, the route backend will utilise the gson library to convert your object into a JSON string (with pretty printing).
 
 ### Configuration
-The HTTP addon will automatically generate a http.json config, and an index.html file. Configure your port/ip in http.json, and your default html content in index.html.
+The HTTP addon will automatically generate a http.json config, and an index.html file. Configure your port/ip in http.json, and your default html content in index.html. Optionally, you can also set an authorization token, which will be used on any routes annotated with @Authenticated. You can also configure an ssl certificate (path should point to a java keystore).

@@ -27,5 +27,6 @@ shadowJar {
     exclude 'META-INF/*.SF'
     exclude 'META-INF/*.DSA'
     exclude 'META-INF/*.RSA'
+    relocate 'me.piggypiglet.framework', '%package%.framework'
 }
 ```

@@ -1,40 +1,104 @@
-Custom managers in RPF are exactly as the name suggests, managers. They manage and store all instances of a specific object type in the one class, for your convenience. For example, a PeopleManager, storing all instances of a Person. To create such a class is fairly simple, and the only code you have to write is the population process, everything else is handled for you, even complex tasks such as searching!
+RPF supplies a manager API to make the general process of storing data, retrieving, and editing it far more simple and intuitive. The default implementation supports any data structure, getAll, wildcard key based getters/"existors" (checking if a key/what it represents exists), population, and of course adding. There are also other implementations in the core & addons which add new types of managers. Currently, there's only two other implementations in RPF & it's addons, SearchableManager & MySQLManager. SearchableManager leverages the levenshtein distance algorithm via a port of python's fuzzywuzzy library to add similarity based string searching. MySQLManager will save the manager's data to a table at a configurable interval, and optionally auto populate the manager at startup from it's corresponding table.
 
-Start off with creating an object; the object that you wish to store in your manager. Here's an example:
+### Manager
+There's currently 4 required methods when creating a manager. You'll need to configure the key config, inserting, deleting, and getting all. For example, here's what a manager using a List might look like:
 ```java
-public class Person {
-    private final String name;
-    private final int age;
+@Singleton
+public final class ExampleManager extends Manager<Person> {
+    private final List<Person> people = new ArrayList<>();
 
-    public Person(String name, int age) {
-        this.name = name;
-        this.age = age;
+    @Override
+    protected KeyTypeInfo configure(KeyTypeInfo.Builder builder) {
+        return builder
+                .key(String.class)
+                    .list(people, (k, v) -> v.getName().equalsIgnoreCase(v))
+                .build();
     }
 
+    @Override
+    protected void insert(Person person) {
+        people.add(person);
+    }
+
+    @Override
+    protected void delete(Person person) {
+        people.remove(person);
+    }
+
+    @Override
+    protected Collection<Person> retrieveAll() {
+        return people;
+    }
+}
+```
+* @Singleton is required, otherwise the data will not persist upon different injections.
+
+Most of this is self explanatory, except for the KeyTypeInfo. The system uses a lot of generic magic to allow the end user to get a value with different types of keys, without explicitely defining methods for them. The builder allows you to say which keys are allowed. Currently, the KeyTypeInfo builder has premade bindings for the List and Map data structures, but if you're not using one of them, you can easily create your own. An example of which is below (using map, even though you can use .map for it)
+
+```java
+@Override
+protected KeyTypeInfo configure(KeyTypeInfo.Builder builder) {
+    private static final String DEF = "null";
+
+    private final Map<String, String> map = new HashMap<>();
+
+    return builder
+            .key(String.class)
+                .exists(k -> map.exists(k))
+                .getter(k -> map.getOrDefault(k, DEF))
+                .bundle()
+            .build();
+
+    /*
+     * ^ is the same as:
+     * builder
+     *         .key(String.class)
+     *             .map(map, DEF)
+     *         .build();
+     */
+}
+```
+
+### SearchableManager
+When extending a searchable manager, none of the above changes, but a new public method is added - #search. You'll have to change your object to extend SearchUtils.Searchable, and implement getName(). This is the string that will be used for comparison against other searchables.
+
+```java
+public final class Person implements Searchable {
+    private final String name;
+
+    public Person(String name) {
+        this.name = name;
+    }
+
+    @Override
     public String getName() {
         return name;
     }
+}
 
-    public int getAge() {
-        return age;
+public final class PersonSimilarityTest {
+    @Inject private PeopleManager people;
+
+    public void test() {
+        people.add(new Person("bill"));
+        people.add(new Person("joe"));
+
+        Stream.of(
+            "bill", "joe", "jo",
+            "billy", "jeo", "ibll"
+        ).map(people::search).map(l -> l.get(0)).map(Person::getName).forEach(System.out::println);
     }
 }
 ```
-As you can see, it's really nothing special, and is literally just a normal data object. From there, you can move onto making the manager itself.
-
-When extending Manager, you need to provide a generic; your stored object. Inside the class, there's only one method you need to override, the populate method. The populate method will provide you with a list, which you should populate with any data. The list will then be stored in the class, and can be accessed at any time via the `items` field. Do not access this field in the population method though, use the list provided. You'll also need to add the `@Singleton` annotation to any manager class you make, in order to ensure only one instance of each manager is present in Guice.
-```java
-@Singleton
-public final class PeopleManager extends Manager<Person> {
-    @Inject @Config private FileConfiguration config;
-
-    @Override
-    protected void populate(List<Person> items) {
-        config.getConfigList("people").forEach(p -> items.add(new Person(p.getString("name"), p.getInt("age")));
-    }
-}
+Upon running PersonSimilarityTest#test, the following would be outputted
 ```
-The above code is an example of what a manager may look like. In this example, the manager will be populated with a list from a configuration.
+bill
+joe
+joe
+bill
+joe
+bill
+```
 
-### SearchableManager
-SearchableManager is an implementation of Manager provided in the core. It doesn't modify any existing functionality, but adds a method, SearchableManager#search. In order to do this, you need to ensure your generic extends SearchUtils.Searchable, and overrides the getName method, which will be used for comparing string similarity to other searchables. The search method will return an immutable list of the results, in order of most similar to least similar.
+### MySQLManager
+Refer to the [MySQL Module](https://github.com/PiggyPiglet/Framework/wiki/MySQL-Module#MySQL%20Managers).

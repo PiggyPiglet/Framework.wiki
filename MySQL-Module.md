@@ -32,12 +32,12 @@ public final class PeopleTable extends Table<Person> {
     }
 
     @Override
-    protected Person rowToType(DbRow row) {
-        return new Person(row.getString("name"), row.getInt("age"));
+    protected Person dataToType(KeyValueSet row) {
+        return new Person((String) row.get("name"), (int) row.get("age"));
     }
 
     @Override
-    protected KeyValueSet typeToRow(Person person) {
+    protected KeyValueSet typeToData(Person person) {
         return KeyValueSet.builder()
                 .key("name").value(person.getName())
                 .key("age").value(person.getAge())
@@ -48,22 +48,24 @@ public final class PeopleTable extends Table<Person> {
 Something to note, as you can see Table accepts (and requires) a generic type, which should extend SearchUtils.Searchable as tables are made to be used with managers.
 
 ### MySQL Managers
-The addon provides a new type of Manager, the MySQLManager, which is simply a manager that handles a portion of the population process for you. We use managers, because the Table's don't actually store any data. All data you retrieve from them is gotten live from the database.
+MySQL managers add two new functionalities to the core's SearchableManager implementation.
+* Optional auto population
+* Automatic syncing to corresponding table at a configurable interval
 
-When initializing the manager, you provide an instance of the table in the super constructor (do not get table instances via guice, use `new`). Also note, your table generic and manager generic must be the same type. The manager will then handle the process of getting all the data from the table, and populating the items list for you. After this process is done, your custom setup method will be called. MySQLManager also provides a save method, which saves all data in the manager to it's corresponding table.
+To start off, you'll extend MySQLManager, supplying your searchable object as the generic, as the underlying implementation is SearchableManager. You'll then need to supply an instance of your table in the super constructor. Keep in mind, you do not need to inject your table instance, as it shouldn't have any injections inside of it. If you do happen to have injections inside of it, you can inject the table via constructor injection, but you should also consider redesigning your application as this scenario should never happen.
 
-Here's an example of what your PeopleManager may look like:
 ```java
-@Singleton
 public final class PeopleManager extends MySQLManager<Person> {
     public PeopleManager() {
         super(new PeopleTable());
+        options.autoPopulate(false);
     }
 
-    @Override
-    protected void populate(List<Person> items) {}
+    // ...
 }
 ```
+
+*Auto population is set to true by default*
 
 ### Schematic file
 The addon will automatically generate your tables and their schematics, if the config is provided with the table names, and a schema.sql file is embedded into the jar's root. The schema.sql should be standard SQL format, but split the table creations by a -. For example,
