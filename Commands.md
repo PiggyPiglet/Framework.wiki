@@ -1,3 +1,5 @@
+# Warning, there's a high chance the below is outdated. It'll be updated soon.
+
 The command API in RPF is simple and intuitive, providing an extensible system that can be integrated into many different types of user interaction. There's two important things in the command system, handlers, and the commands themselves. 
 
 ### Handlers
