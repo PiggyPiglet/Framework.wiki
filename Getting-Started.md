@@ -8,13 +8,17 @@ Do not create the builder via any other means, this is the only way you should c
 Here's an example:
 ```java
 public final class Example {
-    public static void main(String[] args) {
-        Framework.builder()
-                .main(Example.class)
+    private Example() {
+       Framework.builder()
+                .main(Example.class, this)
                 .pckg("me.piggypiglet.example")
                 .commandPrefix("!")
                 .build()
                 .init();
+    }
+
+    public static void main(String[] args) {
+        new Example();
     }
 }
 ```
