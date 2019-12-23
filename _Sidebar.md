@@ -18,4 +18,5 @@
 * [Managers](https://github.com/PiggyPiglet/Framework/wiki/Managers)
 * [Commands](https://github.com/PiggyPiglet/Framework/wiki/Commands)
 * [Files](https://github.com/PiggyPiglet/Framework/wiki/Files)
+* [Object Mapping](https://github.com/PiggyPiglet/Framework/wiki/Object-Mapping)
 * [Utils](https://github.com/PiggyPiglet/Framework/wiki/Utils)
