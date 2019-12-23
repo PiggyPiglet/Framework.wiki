@@ -1,5 +1,5 @@
 Gradle is a java build tool, similar to maven, but instead of using XML for it's configs, it uses the groovy language, and also provides more functionality than maven. Onto the setup though, here's a basic project setup you can use:
-```groovy
+```gradle
 plugins {
     id 'java'
     id 'idea'
