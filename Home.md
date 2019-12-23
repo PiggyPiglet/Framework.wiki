@@ -3,6 +3,7 @@ This wiki will provide all the information you need to get started with RPF, but
 
 * [Home](https://github.com/PiggyPiglet/Framework/wiki)
 * [Getting Started](https://github.com/PiggyPiglet/Framework/wiki/Getting-Started)
+  * [Framework Builder Info](https://github.com/PiggyPiglet/Framework/wiki/Framework-Builder)
 * [Build Tool Setup](https://github.com/PiggyPiglet/Framework/wiki/Build-Tool-Setup)
   * [Gradle Setup](https://github.com/PiggyPiglet/Framework/wiki/Gradle-Setup)
   * [Maven Setup](https://github.com/PiggyPiglet/Framework/wiki/Maven-Setup)
@@ -20,4 +21,5 @@ This wiki will provide all the information you need to get started with RPF, but
 * [Managers](https://github.com/PiggyPiglet/Framework/wiki/Managers)
 * [Commands](https://github.com/PiggyPiglet/Framework/wiki/Commands)
 * [Files](https://github.com/PiggyPiglet/Framework/wiki/Files)
+* [Object Mapping](https://github.com/PiggyPiglet/Framework/wiki/Object-Mapping)
 * [Utils](https://github.com/PiggyPiglet/Framework/wiki/Utils)
