@@ -5,7 +5,7 @@ Guice is an annotation based dependency injection library, and on the surface, t
 @Inject private Class instance;
 ```
 whenever you need an instance of something, however guice takes this a lot further, and provides a plethora of additional configuration capabilities, with it's abstract modules. Such capabilities, are custom bindings, annotated bindings, and static injections.
-- Custom bindings are sort of like declaring a default implementation for an interface, which is actually exactly what we do in the case of things like the Task interface. If no custom implementation of task are found on the classpath, the DefaultTask implementation is binded to Task.class, so when you @Inject Task, you're actually injecting one of it's implementations.
+- Custom bindings are sort of like declaring a default implementation for an interface, which is actually exactly what we do in the case of things like the Task interface. If no custom implementation of task are found on the classpath, the DefaultTask implementation is binded to Task.class, so when you @Inject Task, you're actually injecting one of it's implementations. There is also a method which accepts a TypeLiteral instead of a class, allowing you to use type parameters on your injections. @Inject Blah<OtherBlah>
 - Annotated bindings are the exact same as custom bindings, but allow for even more versatility, as you can provide another annotation which will influence what result you get. RPF mainly use these for the FileConfiguration bindings. For example, you may have an annotated binding with @Config for your main configuration file, and then you may have @Lang for your language file.
 - Static injections are exactly as the name suggests, injecting a dependency when the field has a static modifier.
 
