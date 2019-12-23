@@ -25,7 +25,7 @@ The commandhandler is the handler you want to attempt to process this command in
 
 Making a command is a little less trivial. First, create a class that looks something like this:
 ```java
-public final class ExampleCommand extends Command {
+public final class ExampleCommand extends BaseCommand {
     public ExampleCommand() {
         super("example");
     }
